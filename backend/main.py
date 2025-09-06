@@ -26,7 +26,7 @@ app = FastAPI(
 # CORS (lembre de ajustar para produção posteriormente)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://desafio-autou.vercel.app/"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
