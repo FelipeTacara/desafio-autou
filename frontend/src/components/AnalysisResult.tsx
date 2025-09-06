@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Bot, ClipboardCopy, Check } from "lucide-react";
+import { showToast } from "@/lib/toast";
 import type { AnalysisResult as AnalysisResultType } from "@/hooks/useEmailAnalyzer";
 
 interface AnalysisResultProps {
@@ -25,13 +26,26 @@ export function AnalysisResult({ result, isPending }: AnalysisResultProps) {
   );
 
   const handleCopy = useCallback(async (): Promise<void> => {
-    if (!result?.suggestedResponse) return;
+    if (!result?.suggestedResponse) {
+      showToast.error(
+        "Nada para copiar",
+        "A resposta sugerida ainda não está disponível."
+      );
+      return;
+    }
     try {
       await navigator.clipboard.writeText(result.suggestedResponse);
       setCopied(true);
+      showToast.success(
+        "Copiado!",
+        "A resposta sugerida foi copiada para a área de transferência."
+      );
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // opcional: mostrar toast via showToast.error se disponível
+      showToast.error(
+        "Erro ao copiar",
+        "Não foi possível copiar a resposta sugerida."
+      );
     }
   }, [result?.suggestedResponse]);
 
