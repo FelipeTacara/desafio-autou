@@ -142,6 +142,3 @@ Texto do e-mail: {text}
 
     except Exception as e:
         return {"error": str(e)}
-
-frontend_path = os.path.join(os.path.dirname(__file__), "../frontend/out")
-app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
